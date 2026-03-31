@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+    <changeSet id="ensure-default-system-user" author="mustafa">
+        <sql>
+            INSERT INTO users (id, username, email)
+            VALUES (1, 'admin', 'must99@inbox.ru')
+            ON CONFLICT (id) DO NOTHING;
+
+            SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE(max(id), 1)) FROM users;
+        </sql>
+    </changeSet>
+</databaseChangeLog>
